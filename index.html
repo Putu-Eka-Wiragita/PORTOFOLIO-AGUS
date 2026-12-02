@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Putu Eka Wiragita | Portofolio UI/UX & Programmer</title>
+  <meta name="description" content="Portofolio Putu Eka Wiragita, lulusan S1 Informatika Telkom University. UI/UX Designer dan Programmer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/garis-tengah.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <a href="#home" class="nav__logo" aria-label="Kembali ke beranda">
+      <img src="assets/logo.png" alt="" />
+      <span class="nav__logo-text" hidden>PEW<i>.</i></span>
+    </a>
+
+    <button class="nav__toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menu" class="nav__menu" aria-label="Navigasi utama">
+      <a href="#home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M5 10.5V21h14V10.5"/><path d="M2.5 11.5L12 3l9.5 8.5"/><path d="M10 21v-5.5h4V21"/></svg><span class="lbl">Home</span></a>
+      <a href="#about"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle class="fl" cx="12" cy="7.8" r="4"/><path class="fl" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><span class="lbl">About</span></a>
+      <a href="#mobile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="fl" x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg><span class="lbl">Mobile</span></a>
+      <a href="#poster"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="fl" x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="9" cy="8.5" r="1.4"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg><span class="lbl">Poster</span></a>
+      <a href="#website"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="fl" x="3" y="4" width="18" height="13" rx="1.8"/><path d="M8 21h8M12 17v4"/></svg><span class="lbl">Website</span></a>
+      <a href="#contact" class="nav__cta"><span class="cta-v">Contact</span><span class="lbl">Contact</span><i class="arrow" aria-hidden="true"></i></a>
+    </nav>
+
+    <div class="nav__progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="slide hero">
+    <!-- Dua kotak kuning, dipisahkan oleh garis abu-abu di tengah -->
+    <div class="yellow-block yb-top" aria-hidden="true"></div>
+    <div class="yellow-block yb-bottom" aria-hidden="true"></div>
+    <div class="hero__text">
+      <div class="hero__top">
+        <h1 class="display">PORTOFOLIO</h1>
+        <img class="hero__stars" src="assets/bintang-6.png" alt="" aria-hidden="true" />
+      </div>
+      <div class="hero__bottom">
+      <div class="hero__name">
+        <span class="hero__icons" aria-hidden="true">
+          <i><img src="assets/icon-pencil.png" alt="" /></i>
+          <i class="y"><img src="assets/icon-zap.png" alt="" /></i>
+        </span>
+        <h2><span class="bracket">[</span> Putu Eka Wiragita <span class="bracket">]</span></h2>
+      </div>
+      <div class="roles">
+        <span>UI/UX DESIGN</span>
+        <span>PROGRAMER</span>
+      </div>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <!-- Ganti dengan foto PNG transparan (tanpa background) -->
+      <img src="assets/foto-hero.png" alt="Putu Eka Wiragita" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="slide about">
+    <!-- Dua kotak kuning pucat, dipisahkan oleh garis abu-abu di tengah -->
+    <div class="pale-split pb-top" aria-hidden="true"></div>
+    <div class="pale-split pb-bottom" aria-hidden="true"></div>
+    <div class="about__photo">
+      <img src="assets/foto-about.png" alt="Putu Eka Wiragita" />
+    </div>
+
+    <div class="about__content">
+      <h2 class="display script-wrap">ABOUT<span class="script">me</span></h2>
+      <p class="about__lead">
+        Perkenalkan Saya Putu Eka Wiragita lulusan S1 Informatika Telkom University dengan dasar kuat di
+        UI/UX design dan pemrograman. Terbiasa menyelesaikan masalah secara logis dan sistematis, mampu
+        bekerja mandiri maupun dalam tim, serta cepat mempelajari teknologi baru. Berminat berkarier
+        sebagai UI/UX Designer maupun Programmer, dan siap memberikan kontribusi yang bermanfaat bagi
+        perusahaan.
+      </p>
+
+      <div class="cols">
+        <div>
+          <h3>EXPERIENCE</h3>
+          <ul class="sparkle">
+            <li>
+              <strong>PT. Techno Multi Utama</strong>
+              <small>(Jul 2025 - Sept 2025)</small>
+              <p>UI/UX DESIGN (Redesign admin &amp; dasboard)</p>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>EDUCATION</h3>
+          <ul class="sparkle">
+            <li>
+              <strong>TELKOM UNIVERSITY, Bandung</strong>
+              <small>(Aug 2022 - Aug 2026)</small>
+              <p>Informatics. GPA 3.47</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="skill-title">SKILL</h3>
+      <ul class="sparkle skills">
+        <li><b>Design Tools</b> : Figma, Adobe Photoshop, Canva, Visual Studio Code</li>
+        <li><b>UX Methods</b> : Wireframing, Prototyping, User Flow, Information Architecture, User Research, Persona, Usability Testing, Heuristic Evaluation, Design System</li>
+        <li><b>Programming</b> : HTML/CSS, Python (basic)</li>
+        <li><b>Soft Skills</b> : Teamwork, Communication, Attention to Detail, Problem Solving, Adaptability</li>
+      </ul>
+    </div>
+
+    <div class="about__contact" id="contact">
+      <h3 class="contact-title">CONTACT</h3>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:putuekawirigita@gmail.com">putuekawirigita@gmail.com</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+62895393585646">+62 895-3935-85646</a></dd>
+        <dt>Instagram</dt><dd><a href="https://instagram.com/ekawiragita_" target="_blank" rel="noopener">ekawiragita_</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/putu-eka-wiragita" target="_blank" rel="noopener">linkedin.com/in/putu-eka-wiragita</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- UI DESIGN MOBILE -->
+  <section id="mobile" class="slide">
+    <div class="slide__head">
+      <h2 class="display script-wrap">UI DESIGN<span class="script">mobile</span></h2>
+      <!-- Ganti href dengan link Figma kamu -->
+      <a class="figma-btn" href="https://www.figma.com/" target="_blank" rel="noopener">Lihat di Figma <i class="arrow" aria-hidden="true"></i></a>
+    </div>
+    <p class="lead">
+      SMART LELE adalah aplikasi mobile berbasis IoT yang membantu pembudidaya memantau kualitas air dan
+      mengontrol kolam lele secara real-time dari mana saja, sehingga budidaya lebih efisien dan risiko
+      gagal panen lebih kecil.
+    </p>
+    <div class="gallery gallery--phones">
+      <figure class="ph" data-label="Login"><img src="assets/mobile-1-login.png" alt="SmartLele - Login" loading="lazy" /></figure>
+      <figure class="ph" data-label="Beranda"><img src="assets/mobile-2-beranda.png" alt="SmartLele - Beranda" loading="lazy" /></figure>
+      <figure class="ph" data-label="Profil"><img src="assets/mobile-3-profil.png" alt="SmartLele - Profil" loading="lazy" /></figure>
+      <figure class="ph" data-label="Kolam"><img src="assets/mobile-4-kolam.png" alt="SmartLele - Detail Kolam" loading="lazy" /></figure>
+      <figure class="ph" data-label="Jadwal Pakan"><img src="assets/mobile-5-jadwal.png" alt="SmartLele - Jadwal Pakan" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <!-- POSTER -->
+  <section id="poster" class="slide">
+    <div class="slide__head">
+      <h2 class="display">POSTER</h2>
+      <div class="head-actions">
+        <!-- Ganti href dengan link Figma kamu -->
+        <a class="figma-btn" href="https://www.figma.com/" target="_blank" rel="noopener">Lihat di Figma <i class="arrow" aria-hidden="true"></i></a>
+        <div class="scroll-btns">
+          <button type="button" data-scroll="-1" aria-label="Geser poster ke kiri"><i class="arrow arrow--left" aria-hidden="true"></i></button>
+          <button type="button" data-scroll="1" aria-label="Geser poster ke kanan"><i class="arrow arrow--right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Untuk menambah poster: salin satu baris <figure> di bawah, lalu ganti nama file & alt -->
+    <div class="gallery gallery--posters" id="posterRow">
+      <figure class="ph" data-label="Poster-1"><img src="assets/poster-1.png" loading="lazy" /></figure>
+      <figure class="ph" data-label="Poster-2"><img src="assets/poster-2.png" loading="lazy" /></figure>
+      <figure class="ph" data-label="Poster-3"><img src="assets/poster-3.png" loading="lazy" /></figure>
+      <figure class="ph" data-label="Poster-4"><img src="assets/poster-4.png" loading="lazy" /></figure>
+      <figure class="ph" data-label="Poster-5"><img src="assets/poster-5.png" loading="lazy" /></figure>
+      <figure class="ph" data-label="Poster-6"><img src="assets/poster-6.png" loading="lazy" /></figure>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><i id="posterBar"></i></div>
+  </section>
+
+  <!-- UI DESIGN WEBSITE -->
+  <section id="website" class="slide">
+    <div class="slide__head">
+      <h2 class="display script-wrap">UI DESIGN<span class="script">website</span></h2>
+      <span class="tag">prototype</span>
+    </div>
+    <p class="lead">Perancangan ulang dashboard admin perusahaan PT Techno Multi Utama</p>
+    <div class="gallery gallery--wide">
+      <figure class="ph" data-label="WRU - Welcome - Login"><img src="assets/web-1-login.png" alt="Login Admin" loading="lazy" /></figure>
+      <figure class="ph" data-label="WRU - Welcome - Register"><img src="assets/web-2-register.png" alt="Register Admin" loading="lazy" /></figure>
+      <figure class="ph" data-label="WRU - Forgot Password"><img src="assets/web-3-forgot.png" alt="Forgot Password" loading="lazy" /></figure>
+      <figure class="ph" data-label="WRU - Welcome"><img src="assets/web-4-welcome.png" alt="Welcome Dashboard" loading="lazy" /></figure>
+      <figure class="ph" data-label="DASBOARD - Promag - EXTD"><img src="assets/web-5-promag.png" alt="Dashboard Promag" loading="lazy" /></figure>
+      <figure class="ph" data-label="DASBOARD - WRU - m loc/v loc"><img src="assets/web-6-vloc.png" alt="Dashboard M-Loc" loading="lazy" /></figure>
+      <figure class="ph" data-label="DASBOARD - WRU - v trip"><img src="assets/web-7-vtrip.png" alt="Dashboard V-Trip" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> Putu Eka Wiragita</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Animasi muncul saat di-scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.slide, .ph').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+    // ===== Header =====
+    const nav = document.querySelector('.nav');
+    const toggle = document.querySelector('.nav__toggle');
+    const menu = document.getElementById('menu');
+    const links = [...menu.querySelectorAll('a')];
+
+    // Logo: jika logo.png belum ada, tampilkan teks PEW.
+    const logoImg = document.querySelector('.nav__logo img');
+    const logoText = document.querySelector('.nav__logo-text');
+    const showLogoText = () => { logoImg.remove(); logoText.hidden = false; };
+    if (logoImg.complete && logoImg.naturalWidth === 0) showLogoText();
+    else logoImg.addEventListener('error', showLogoText);
+
+    // Buka/tutup menu di HP
+    const setMenu = (open) => {
+      menu.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+    };
+    toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    // Header mengecil + progres scroll
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      nav.style.setProperty('--progress', max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Tandai menu aktif sesuai bagian yang sedang dilihat
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['home', 'about', 'mobile', 'poster', 'website'].forEach(id => spy.observe(document.getElementById(id)));
+
+    // Tombol panah geser poster
+    const posterRow = document.getElementById('posterRow');
+    document.querySelectorAll('[data-scroll]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        posterRow.scrollBy({ left: Number(btn.dataset.scroll) * posterRow.clientWidth * 0.8, behavior: 'smooth' });
+      });
+    });
+
+    // Garis progres + geser dengan drag mouse
+    const posterBar = document.getElementById('posterBar');
+    const updateBar = () => {
+      const max = posterRow.scrollWidth - posterRow.clientWidth;
+      const w = Math.min(posterRow.clientWidth / posterRow.scrollWidth, 1);
+      posterBar.style.width = (w * 100) + '%';
+      posterBar.style.left = (max > 0 ? (posterRow.scrollLeft / max) * (1 - w) * 100 : 0) + '%';
+    };
+    posterRow.addEventListener('scroll', updateBar, { passive: true });
+    window.addEventListener('resize', updateBar);
+    posterRow.querySelectorAll('img').forEach(i => i.addEventListener('load', updateBar));
+    updateBar();
+
+    let dragX = null, startLeft = 0;
+    posterRow.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;   // di HP pakai swipe bawaan
+      dragX = e.clientX; startLeft = posterRow.scrollLeft;
+      posterRow.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', e => {
+      if (dragX !== null) posterRow.scrollLeft = startLeft - (e.clientX - dragX);
+    });
+    window.addEventListener('pointerup', () => { dragX = null; posterRow.classList.remove('dragging'); });
+
+    // Jika gambar gagal dimuat, tampilkan placeholder berlabel
+    document.querySelectorAll('.ph img').forEach(img => {
+      img.addEventListener('error', () => img.remove());
+    });
+  </script>
+</body>
+</html>
