@@ -429,8 +429,25 @@ a { color: inherit; }
   .hero__photo { min-height: 320px; background: linear-gradient(180deg, var(--yellow) 55%, transparent); }
   .hero > .yellow-block { display: none; }
   .about > .pale-split { display: none; }
-  .about__photo, .about__contact { background: var(--pale-yellow); }
-  .about__contact { margin-top: 0; }
+  /* About (HP): dua kotak kuning pucat dipisah garis abu-abu, foto menimpa garis,
+     CONTACT menimpa bagian bawah foto -- sama seperti versi desktop */
+  .about::after { display: none; }                 /* garis tengah milik section, tidak dipakai di HP */
+  .about { row-gap: 0; --ov: clamp(90px, 32vw, 170px); --tail: 120px; }   /* --ov: bagian foto di kotak bawah; --tail: ruang CONTACT */
+  .about__content { margin-bottom: 36px; }
+  .about__photo {
+    position: relative; padding-bottom: var(--tail);
+    background:
+      linear-gradient(var(--pale-yellow), var(--pale-yellow)) top / 100% calc(100% - var(--ov) - var(--tail)) no-repeat,
+      linear-gradient(180deg, var(--pale-yellow) 35%, transparent) bottom / 100% calc(var(--ov) + var(--tail) - 14px) no-repeat;
+  }
+  .about__photo::after {                           /* garis abu-abu pemisah dua kotak */
+    content: ""; position: absolute; left: 0; right: 0; height: 18px;
+    bottom: calc(var(--ov) + var(--tail) - 16px);
+    background: url("assets/garis-tengah.png") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .about__photo img { position: relative; z-index: 1; }
+  .about__contact { margin-top: calc(-1 * (var(--tail) + 50px)); background: none; }
   .hero__text { padding: 0; gap: 56px; }
   .about { grid-template-columns: 1fr; grid-template-areas: "content" "photo" "contact"; }
   .cols { grid-template-columns: 1fr; }
