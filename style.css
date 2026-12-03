@@ -11,6 +11,17 @@
   --font-script: "Mrs Saint Delafield", cursive;
   --bar: 18px;
   --pad: clamp(20px, 5vw, 64px);
+
+  /* ===== PENGATURAN BACKGROUND (goresan kuas) =====
+     Ubah angka ini saja. Rentang 0 sampai 1:
+       1    = gambar tampil penuh (paling pekat)
+       .75  = bawaan
+       .5   = setengah transparan
+       0    = gambar hilang (putih polos)
+     Contoh: --bg-opacity: .5;   */
+  --bg-opacity: .30;
+  --bg-desktop-opacity: var(--bg-opacity);   /* khusus layar desktop (horizontal) */
+  --bg-mobile-opacity: var(--bg-opacity);    /* khusus HP (vertikal); isi angka sendiri jika ingin beda, mis. .6 */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -190,6 +201,14 @@ a { color: inherit; }
   border-top: var(--bar) solid var(--yellow);
   border-bottom: var(--bar) solid var(--yellow);
   overflow: hidden;
+  /* Background goresan kuas: desktop = horizontal. Transparansinya diatur lewat --bg-opacity di bagian :root (paling atas).
+     Lapisan putih (--bg-wash) = kebalikan dari opacity, jadi opacity .75 berarti putih 25% di atas gambar. */
+  --bg-wash: rgba(255, 255, 255, calc(1 - var(--bg-desktop-opacity)));
+  background-color: var(--white);
+  background-image: linear-gradient(var(--bg-wash), var(--bg-wash)), url("assets/bg-desktop.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 .slide::after { /* garis dekoratif di tengah (gambar dari Figma) */
   content: ""; position: absolute; left: var(--pad); right: var(--pad); top: 52%;
@@ -503,7 +522,7 @@ a { color: inherit; }
   .hero__text { padding: 0; gap: 56px; }
   .about { grid-template-columns: 1fr; grid-template-areas: "content" "photo" "contact"; }
   .cols { grid-template-columns: 1fr; }
-  .slide { min-height: auto; }
+  .slide { --bg-wash: rgba(255, 255, 255, calc(1 - var(--bg-mobile-opacity))); min-height: auto; background-image: linear-gradient(var(--bg-wash), var(--bg-wash)), url("assets/bg-mobile.jpg"); }   /* HP: background vertikal */
   /* UI Design Website (HP): "prototype" di baris sendiri, di bawahnya tombol Figma + tombol panah sebaris */
   #website .head-actions { gap: 14px 14px; }
   #website .head-actions .tag { flex: 0 0 100%; }
