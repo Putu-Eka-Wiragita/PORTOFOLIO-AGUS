@@ -452,7 +452,7 @@ a { color: inherit; }
   #mobile::before, #poster::before, #website::before {
     content: ""; position: absolute; left: 0; top: var(--sil-top); bottom: 0; z-index: 0;   /* left: 0 = menempel ke garis kuning/hitam bilah kiri */
     width: var(--sil-w);
-    background: url("assets/siluetd.png") left bottom / contain no-repeat;   /* contain: tidak pernah melar */
+    background: url("assets/siluet-kiri.png") left bottom / contain no-repeat;   /* contain: tidak pernah melar */
     pointer-events: none;
     /* siluet dijadikan layer sendiri: digambar sekali, lalu hanya digeser saat scroll (tidak digambar ulang) */
     will-change: transform; transform: translateZ(0);
