@@ -29,8 +29,7 @@ a { color: inherit; }
   position: sticky; top: 0; z-index: 50;
   display: flex; justify-content: space-between; align-items: center;
   padding: 14px var(--pad);
-  background: rgba(255, 255, 255, .94);
-  backdrop-filter: blur(10px);
+  background: var(--white);                    /* tanpa blur (backdrop-filter) agar scroll ringan, terutama di HP */
   border-bottom: 3px solid var(--black);
   box-shadow: 0 6px 0 var(--yellow);           /* garis kuning di bawah header */
   transition: padding .25s ease;
@@ -38,9 +37,8 @@ a { color: inherit; }
 .nav.scrolled { padding-top: 8px; padding-bottom: 8px; }
 
 /* Logo */
-.nav__logo { display: inline-flex; align-items: center; text-decoration: none; transition: transform .2s ease; }
-.nav__logo:hover { transform: rotate(-3deg) scale(1.05); }
-.nav__logo img { height: 34px; width: auto; }
+.nav__logo { display: inline-flex; align-items: center; text-decoration: none; }
+.nav__logo img { height: 34px; width: auto; }   /* ukuran logo di HP */
 .nav__logo-text { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -.02em; line-height: 1; }
 .nav__logo-text i { font-style: normal; background: var(--yellow); padding: 0 3px; margin-left: 2px; }
 
@@ -62,8 +60,7 @@ a { color: inherit; }
 
 /* Ikon menu (garis tipis, warna mengikuti teks) */
 .ico { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.ico .fl { fill: transparent; transition: fill .2s ease; }      /* bagian ikon yang terisi kuning */
-.nav__menu a:hover .ico .fl, .nav__menu a.active .ico .fl { fill: var(--yellow); }
+.ico .fl { fill: transparent; }      /* ikon hanya garis; saat dipilih/hover warnanya hitam, tanpa isi kuning */
 .cta-v { display: none; }
 
 /* Tombol Contact */
@@ -130,7 +127,10 @@ a { color: inherit; }
   }
   .nav:hover, .nav:has(:focus-visible) { width: var(--side-open); }   /* melebar */
 
-  .nav__logo { justify-content: flex-start; margin: 0 0 22px 20px; }
+  /* Logo desktop: ubah --logo-size untuk membesarkan/mengecilkan. Posisi kiri dihitung otomatis
+     agar logo tetap di tengah bilah yang ramping (lebar --side dikurangi garis 3px). */
+  .nav__logo { --logo-size: 46px; justify-content: flex-start; margin: 0 0 22px calc((var(--side) - 3px - var(--logo-size)) / 2); }
+  .nav__logo img { height: var(--logo-size); }
 
   .nav__menu { flex: 1; flex-direction: column; align-items: stretch; gap: 6px; }
   .nav__menu a {
@@ -173,9 +173,11 @@ a { color: inherit; }
   .nav:hover .nav__cta .lbl, .nav:has(:focus-visible) .nav__cta .lbl { display: inline-block; max-width: none; opacity: 1; }
   .nav:hover .nav__cta .arrow, .nav:has(:focus-visible) .nav__cta .arrow { order: 0; }
 
-  /* garis progres scroll: vertikal di tepi kanan bilah */
+  /* garis progres scroll: vertikal di tepi kanan bilah.
+     Lebarnya (6px) sama dengan garis kuning (bayangan 6px), jadi saat scroll garis hitam menutupi
+     garis kuning sepenuhnya. Jika ukuran garis kuning (box-shadow: 6px 0 0) diubah, ubah juga angka ini. */
   .nav__progress {
-    left: auto; bottom: auto; top: 0; right: -9px; width: 3px; height: 100%;
+    left: auto; bottom: auto; top: 0; right: -9px; width: 6px; height: 100%;
     transform-origin: top; transform: scaleY(var(--progress, 0));
   }
 }
@@ -196,6 +198,17 @@ a { color: inherit; }
   transform: translateY(-50%);
   z-index: 0; pointer-events: none;
 }
+/* Halaman Mobile, Poster, dan Website: garis dekoratif dibuat VERTIKAL di sisi kanan.
+   Gambar garis yang sama diputar 90 derajat. Ubah --vline-len untuk memanjang/memendekkan garis,
+   dan --vline-x untuk menggeser kiri/kanan (makin besar, makin ke tengah). */
+#mobile::after, #poster::after, #website::after {
+  --vline-len: 80vh;
+  --vline-x: calc(var(--pad) / 2);                 /* jarak titik tengah garis dari tepi kanan */
+  left: auto; top: 50%;
+  right: calc(var(--vline-x) - var(--vline-len) / 2);
+  width: var(--vline-len);
+  transform: translateY(-50%) rotate(90deg);
+}
 .slide > * { position: relative; z-index: 1; }
 
 .display {
@@ -210,8 +223,9 @@ a { color: inherit; }
   font-size: 1.35em; letter-spacing: 0; line-height: 1;
   transform: rotate(-4deg); pointer-events: none;
 }
-/* "mobile" pada judul UI DESIGN: hanya warna (putih + garis pinggir hitam) */
-#mobile .script {
+/* "mobile" dan "website" pada judul UI DESIGN: hanya warna (putih + garis pinggir hitam) */
+#mobile .script,
+#website .script {
   color: var(--white);
   -webkit-text-stroke: 3px var(--black);
   paint-order: stroke fill;
@@ -334,7 +348,8 @@ a { color: inherit; }
 /* Poster: satu baris yang bisa digeser ke kanan (scroll / swipe / tombol panah).
    Semua poster dibuat sama tinggi, lebarnya mengikuti rasio asli gambar.
    Ubah --poster-h untuk memperbesar/memperkecil poster. */
-.gallery--posters {
+.gallery--posters,
+.gallery--wide {
   --poster-h: clamp(300px, 62vh, 540px);
   display: flex; align-items: center; gap: 20px;
   margin-top: 28px; padding: 12px 12px 22px;      /* ruang untuk bayangan hover */
@@ -344,9 +359,12 @@ a { color: inherit; }
   scrollbar-width: none;                         /* scrollbar bawaan disembunyikan */
   cursor: grab; user-select: none;
 }
-.gallery--posters::-webkit-scrollbar { display: none; }
-.gallery--posters.dragging { cursor: grabbing; scroll-snap-type: none; }
-.gallery--posters .ph img { -webkit-user-drag: none; pointer-events: none; }
+.gallery--posters::-webkit-scrollbar,
+.gallery--wide::-webkit-scrollbar { display: none; }
+.gallery--posters.dragging,
+.gallery--wide.dragging { cursor: grabbing; scroll-snap-type: none; }
+.gallery--posters .ph img,
+.gallery--wide .ph img { -webkit-user-drag: none; pointer-events: none; }
 
 /* Garis progres geser (pengganti scrollbar) */
 .scroll-progress { position: relative; height: 4px; margin: 4px 12px 0; background: var(--gray); }
@@ -388,7 +406,16 @@ a { color: inherit; }
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .scroll-btns button:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
-.gallery--wide { grid-template-columns: repeat(4, 1fr); }
+/* UI Design Website: baris yang bisa digeser. Semua desain dibuat sama tinggi,
+   lebarnya mengikuti rasio asli gambar (jadi tidak ada yang terpotong, berapa pun ukuran upload-nya).
+   Ubah --web-h untuk memperbesar/memperkecil. */
+.gallery--wide { --web-h: clamp(220px, 46vh, 440px); }
+.gallery--wide .ph { flex: 0 0 auto; height: var(--web-h); scroll-snap-align: start; display: block; background: transparent; }
+.gallery--wide .ph::before { display: none; }
+.gallery--wide .ph img { position: static; inset: auto; height: 100%; width: auto; max-width: none; object-fit: contain; }
+/* Kalau gambar belum ada, tampilkan kotak placeholder berlabel */
+.gallery--wide .ph:not(:has(img)) { display: grid; background: var(--gray); aspect-ratio: 16 / 10; }
+.gallery--wide .ph:not(:has(img))::before { display: block; }
 
 .ph {
   position: relative; overflow: hidden; margin: 0;
@@ -405,10 +432,36 @@ a { color: inherit; }
 /* Kalau gambar belum ada, tampilkan kotak placeholder berlabel */
 .gallery--posters .ph:not(:has(img)) { display: grid; background: var(--gray); aspect-ratio: 3 / 4; }
 .gallery--posters .ph:not(:has(img))::before { display: block; }
-.gallery--wide .ph { aspect-ratio: 16 / 10; }
 .ph::before { content: attr(data-label); padding: 8px; } /* tampil jika gambar belum ada */
 .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ph:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--yellow); }
+
+/* ===== Siluet di kiri bawah (UI Design Mobile, Poster, UI Design Website) =====
+   Gambar siluet menempel di dasar halaman sebelah kiri; deretan gambar digeser ke kanan
+   supaya tidak menutupinya. Ubah --sil-w untuk memperbesar/memperkecil siluet. */
+@media (min-width: 801px) {
+  /* Tinggi siluet: dari dasar halaman naik sampai area judul (kepala siluet berada di belakang judul,
+     seperti contoh desain). --sil-top = jarak dari atas halaman ke puncak kepala siluet.
+     Makin kecil nilainya, makin tinggi/besar siluet. */
+  #mobile, #poster, #website {
+    --sil-top: calc(var(--bar) + 44px);
+    --sil-gap: 28px;
+    /* lebar siluet mengikuti tingginya (rasio 422:754), dibatasi 34% lebar layar */
+    --sil-w: min(calc((100vh - 2 * var(--bar) - var(--sil-top)) * .5597), 34vw);
+  }
+  #mobile::before, #poster::before, #website::before {
+    content: ""; position: absolute; left: 0; top: var(--sil-top); bottom: 0; z-index: 0;   /* left: 0 = menempel ke garis kuning/hitam bilah kiri */
+    width: var(--sil-w);
+    background: url("assets/siluetd.png") left bottom / contain no-repeat;   /* contain: tidak pernah melar */
+    pointer-events: none;
+    /* siluet dijadikan layer sendiri: digambar sekali, lalu hanya digeser saat scroll (tidak digambar ulang) */
+    will-change: transform; transform: translateZ(0);
+    contain: strict;
+  }
+  /* siluet mulai dari tepi kiri (0), sedangkan konten mulai setelah --pad, jadi --pad dikurangi agar jarak tetap */
+  #mobile .gallery, #poster .gallery, #website .gallery { margin-left: calc(var(--sil-w) - var(--pad) + var(--sil-gap)); }
+  #poster .scroll-progress, #website .scroll-progress { margin-left: calc(var(--sil-w) - var(--pad) + var(--sil-gap) + 12px); }
+}
 
 /* ===== Footer ===== */
 .footer { text-align: center; padding: 24px; font-size: .85rem; background: var(--black); color: var(--white); }
@@ -422,7 +475,6 @@ a { color: inherit; }
 /* ===== Responsif ===== */
 @media (max-width: 1000px) {
   .gallery--phones { grid-template-columns: repeat(3, 1fr); }
-  .gallery--posters, .gallery--wide { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; }
@@ -451,9 +503,13 @@ a { color: inherit; }
   .hero__text { padding: 0; gap: 56px; }
   .about { grid-template-columns: 1fr; grid-template-areas: "content" "photo" "contact"; }
   .cols { grid-template-columns: 1fr; }
-  .slide { min-height: auto; }}
+  .slide { min-height: auto; }
+  /* UI Design Website (HP): "prototype" di baris sendiri, di bawahnya tombol Figma + tombol panah sebaris */
+  #website .head-actions { gap: 14px 14px; }
+  #website .head-actions .tag { flex: 0 0 100%; }
+}
 @media (max-width: 520px) {
-  .gallery--phones, .gallery--posters, .gallery--wide { grid-template-columns: 1fr 1fr; }
+  .gallery--phones { grid-template-columns: 1fr 1fr; }
   .lead { text-align: left; }
   .script { right: -.1em; }
   .about .script-wrap { --me-size: 1.7em; --me-left: 48%; margin-right: 1em; }
