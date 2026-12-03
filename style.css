@@ -415,6 +415,7 @@ a { color: inherit; }
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .figma-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--yellow); }
+.cv-action { margin-top: 28px; }
 
 /* Tombol panah geser */
 .scroll-btns { display: flex; gap: 10px; }

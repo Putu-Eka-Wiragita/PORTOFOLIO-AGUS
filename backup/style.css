@@ -1,0 +1,535 @@
+/* ===== Design tokens (dari desain Figma) ===== */
+:root {
+  --yellow: #fffb00;
+  --pale-yellow: #f6f7cf;
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --gray: #d9d9d9;
+  --gray-dark: #bdbdbd;
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-script: "Mrs Saint Delafield", cursive;
+  --bar: 18px;
+  --pad: clamp(20px, 5vw, 64px);
+
+  /* ===== PENGATURAN BACKGROUND (goresan kuas) =====
+     Ubah angka ini saja. Rentang 0 sampai 1:
+       1    = gambar tampil penuh (paling pekat)
+       .75  = bawaan
+       .5   = setengah transparan
+       0    = gambar hilang (putih polos)
+     Contoh: --bg-opacity: .5;   */
+  --bg-opacity: .30;
+  --bg-desktop-opacity: var(--bg-opacity);   /* khusus layar desktop (horizontal) */
+  --bg-mobile-opacity: var(--bg-opacity);    /* khusus HP (vertikal); isi angka sendiri jika ingin beda, mis. .6 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  font-family: var(--font-body);
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.55;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* ===== Navbar ===== */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px var(--pad);
+  background: var(--white);                    /* tanpa blur (backdrop-filter) agar scroll ringan, terutama di HP */
+  border-bottom: 3px solid var(--black);
+  box-shadow: 0 6px 0 var(--yellow);           /* garis kuning di bawah header */
+  transition: padding .25s ease;
+}
+.nav.scrolled { padding-top: 8px; padding-bottom: 8px; }
+
+/* Logo */
+.nav__logo { display: inline-flex; align-items: center; text-decoration: none; }
+.nav__logo img { height: 34px; width: auto; }   /* ukuran logo di HP */
+.nav__logo-text { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -.02em; line-height: 1; }
+.nav__logo-text i { font-style: normal; background: var(--yellow); padding: 0 3px; margin-left: 2px; }
+
+/* Menu */
+.nav__menu { display: flex; align-items: center; gap: clamp(6px, 1.6vw, 18px); }
+.nav__menu a {
+  position: relative; text-decoration: none; font-weight: 700; font-size: .92rem;
+  padding: 6px 10px; display: inline-flex; align-items: center; gap: 12px;
+}
+.nav__menu a b { font-size: .6rem; font-weight: 700; color: #777; transition: color .2s; }
+.nav__menu a:not(.nav__cta)::before {          /* stabilo kuning di belakang teks */
+  content: ""; position: absolute; left: 6px; right: 6px; bottom: 4px; height: 45%;
+  background: var(--yellow); z-index: -1;
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.nav__menu a:not(.nav__cta):hover::before,
+.nav__menu a.active::before { transform: scaleX(1); }
+.nav__menu a:hover b, .nav__menu a.active b { color: var(--black); }
+
+/* Ikon menu (garis tipis, warna mengikuti teks) */
+.ico { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ico .fl { fill: transparent; }      /* ikon hanya garis; saat dipilih/hover warnanya hitam, tanpa isi kuning */
+.cta-v { display: none; }
+
+/* Tombol Contact */
+.nav__cta {
+  background: var(--black); color: var(--white);
+  border: 2px solid var(--black); margin-left: 6px; padding: 8px 16px !important;
+  box-shadow: 4px 4px 0 var(--yellow);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+}
+.nav__cta:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--yellow); }
+.nav__cta.active { background: var(--yellow); color: var(--black); }
+
+/* Garis progres scroll */
+.nav__progress {
+  position: absolute; left: 0; bottom: -9px; height: 3px; width: 100%;
+  background: var(--black); transform-origin: left; transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+
+/* Tombol hamburger (HP) */
+.nav__toggle {
+  display: none; width: 44px; height: 40px; background: var(--yellow);
+  border: 2px solid var(--black); cursor: pointer; padding: 0;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+  box-shadow: 3px 3px 0 var(--black);
+}
+.nav__toggle span { width: 20px; height: 2.5px; background: var(--black); transition: transform .25s ease, opacity .2s ease; }
+.nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+@media (max-width: 800px) {
+  .nav__toggle { display: flex; }
+  .nav__menu {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    gap: 0; background: var(--white); border-bottom: 3px solid var(--black);
+    padding: 8px var(--pad) 16px; margin-top: 6px;
+    clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .3s ease, visibility .3s;
+  }
+  .nav__menu.open { clip-path: inset(0); visibility: visible; }
+  .nav__menu a { padding: 14px 4px; font-size: 1.05rem; border-bottom: 1px solid #e5e5e5; }
+  .nav__menu a:not(.nav__cta)::before { display: none; }
+  .nav__menu a.active { background: var(--yellow); padding-left: 10px; }
+  .nav__cta { margin: 14px 0 0; justify-content: center; border-bottom: 2px solid var(--black) !important; }
+}
+
+/* ===== Header versi desktop: menu vertikal di kiri =====
+   Awalnya ramping (hanya ikon). Saat kursor mengarah ke menu, bilah melebar
+   dan label muncul. Di HP tetap memakai header atas + tombol hamburger. */
+@media (min-width: 801px) {
+  :root { --side: 76px; --side-open: 240px; }   /* lebar ramping / lebar melebar */
+  body { padding-left: var(--side); }
+  html { scroll-padding-top: 0; }
+
+  .nav, .nav.scrolled {
+    position: fixed; top: 0; bottom: 0; left: 0; height: 100vh; height: 100dvh;
+    width: var(--side);
+    flex-direction: column; justify-content: flex-start; align-items: stretch;
+    padding: 18px 0 22px;
+    background: var(--white); backdrop-filter: none;
+    border-bottom: 0; border-right: 3px solid var(--black);
+    box-shadow: 6px 0 0 var(--yellow);
+    transition: width .3s ease;
+  }
+  .nav:hover, .nav:has(:focus-visible) { width: var(--side-open); }   /* melebar */
+
+  /* Logo desktop: ubah --logo-size untuk membesarkan/mengecilkan. Posisi kiri dihitung otomatis
+     agar logo tetap di tengah bilah yang ramping (lebar --side dikurangi garis 3px). */
+  .nav__logo { --logo-size: 46px; justify-content: flex-start; margin: 0 0 22px calc((var(--side) - 3px - var(--logo-size)) / 2); }
+  .nav__logo img { height: var(--logo-size); }
+
+  .nav__menu { flex: 1; flex-direction: column; align-items: stretch; gap: 6px; }
+  .nav__menu a {
+    display: flex; align-items: center; gap: 14px;
+    margin: 0; padding: 14px 0 14px 23px;
+    font-size: .85rem; white-space: nowrap;
+    transition: background .2s ease;
+  }
+  .nav__menu a .ico { color: #9a9a9a; transition: color .2s ease; }
+  .nav__menu a:hover .ico, .nav__menu a.active .ico { color: var(--black); }
+  .nav__menu a:not(.nav__cta):hover, .nav__menu a.active:not(.nav__cta) { background: #ececec; }
+
+  /* penanda item aktif: batang hitam di tepi kiri bilah */
+  .nav .nav__menu a:not(.nav__cta)::before {
+    left: 0; right: auto; top: 0; bottom: 0; width: 5px; height: auto;
+    background: var(--black); z-index: 1;
+    transform: scaleY(0); transform-origin: top;
+  }
+  .nav .nav__menu a.active::before { transform: scaleY(1); }
+
+  /* label: tersembunyi saat ramping, muncul saat melebar */
+  .lbl { max-width: 0; opacity: 0; overflow: hidden; transition: max-width .3s ease, opacity .25s ease; }
+  .nav:hover .lbl, .nav:has(:focus-visible) .lbl { max-width: 170px; opacity: 1; }
+
+  /* tombol Contact: kotak hitam vertikal (ramping) -> tombol lebar (melebar) */
+  .nav__menu .nav__cta {
+    margin: auto 12px 0; width: 48px; padding: 18px 0 !important;
+    flex-direction: column; justify-content: center; align-items: center; gap: 12px;
+    transition: width .3s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .nav__cta .arrow { order: -1; }
+  .nav__cta .lbl { display: none; }
+  .cta-v { display: inline-block; writing-mode: vertical-rl; letter-spacing: .16em; font-size: .7rem; text-transform: uppercase; }
+
+  .nav:hover .nav__menu .nav__cta, .nav:has(:focus-visible) .nav__menu .nav__cta {
+    width: calc(var(--side-open) - 3px - 24px);
+    flex-direction: row; justify-content: space-between; padding: 14px 18px !important;
+  }
+  .nav:hover .cta-v, .nav:has(:focus-visible) .cta-v { display: none; }
+  .nav:hover .nav__cta .lbl, .nav:has(:focus-visible) .nav__cta .lbl { display: inline-block; max-width: none; opacity: 1; }
+  .nav:hover .nav__cta .arrow, .nav:has(:focus-visible) .nav__cta .arrow { order: 0; }
+
+  /* garis progres scroll: vertikal di tepi kanan bilah.
+     Lebarnya (6px) sama dengan garis kuning (bayangan 6px), jadi saat scroll garis hitam menutupi
+     garis kuning sepenuhnya. Jika ukuran garis kuning (box-shadow: 6px 0 0) diubah, ubah juga angka ini. */
+  .nav__progress {
+    left: auto; bottom: auto; top: 0; right: -9px; width: 6px; height: 100%;
+    transform-origin: top; transform: scaleY(var(--progress, 0));
+  }
+}
+
+/* ===== Slide section (garis kuning atas-bawah seperti di Figma) ===== */
+.slide {
+  position: relative;
+  min-height: 100vh;
+  padding: calc(var(--bar) + 56px) var(--pad);
+  border-top: var(--bar) solid var(--yellow);
+  border-bottom: var(--bar) solid var(--yellow);
+  overflow: hidden;
+  /* Background goresan kuas: desktop = horizontal. Transparansinya diatur lewat --bg-opacity di bagian :root (paling atas).
+     Lapisan putih (--bg-wash) = kebalikan dari opacity, jadi opacity .75 berarti putih 25% di atas gambar. */
+  --bg-wash: rgba(255, 255, 255, calc(1 - var(--bg-desktop-opacity)));
+  background-color: var(--white);
+  background-image: linear-gradient(var(--bg-wash), var(--bg-wash)), url("assets/bg-desktop.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.slide::after { /* garis dekoratif di tengah (gambar dari Figma) */
+  content: ""; position: absolute; left: var(--pad); right: var(--pad); top: 52%;
+  aspect-ratio: 1024 / 17;
+  background: url("assets/garis-tengah.png") center / 100% 100% no-repeat;
+  transform: translateY(-50%);
+  z-index: 0; pointer-events: none;
+}
+/* Halaman Mobile, Poster, dan Website: garis dekoratif dibuat VERTIKAL di sisi kanan.
+   Gambar garis yang sama diputar 90 derajat. Ubah --vline-len untuk memanjang/memendekkan garis,
+   dan --vline-x untuk menggeser kiri/kanan (makin besar, makin ke tengah). */
+#mobile::after, #poster::after, #website::after {
+  --vline-len: 80vh;
+  --vline-x: calc(var(--pad) / 2);                 /* jarak titik tengah garis dari tepi kanan */
+  left: auto; top: 50%;
+  right: calc(var(--vline-x) - var(--vline-len) / 2);
+  width: var(--vline-len);
+  transform: translateY(-50%) rotate(90deg);
+}
+.slide > * { position: relative; z-index: 1; }
+
+.display {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  line-height: 1; letter-spacing: -.02em;
+}
+.script-wrap { position: relative; display: inline-block; }
+.script {
+  position: absolute; right: -.35em; top: -.35em;
+  font-family: var(--font-script); font-weight: 400;
+  font-size: 1.35em; letter-spacing: 0; line-height: 1;
+  transform: rotate(-4deg); pointer-events: none;
+}
+/* "mobile" dan "website" pada judul UI DESIGN: hanya warna (putih + garis pinggir hitam) */
+#mobile .script,
+#website .script {
+  color: var(--white);
+  -webkit-text-stroke: 3px var(--black);
+  paint-order: stroke fill;
+}
+.lead { max-width: 1100px; margin: 28px 0 32px; text-align: justify; }
+.slide__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.tag { font-family: var(--font-display); font-size: clamp(1.2rem, 3vw, 2rem); text-transform: lowercase; }
+
+/* ===== Hero ===== */
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 24px; }
+/* Teks dibagi dua kelompok: judul+bintang (atas) dan nama+peran (bawah),
+   dengan ruang kosong di antaranya tempat garis tengah berada */
+.hero__text {
+  align-self: stretch; display: flex; flex-direction: column;
+  justify-content: space-between; padding: 6vh 0 9vh;
+}
+.hero__top, .hero__bottom { display: flex; flex-direction: column; gap: 14px; }
+.hero__name { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero__name h2 { font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; }
+.bracket { color: var(--gray-dark); font-weight: 400; }
+.hero__icons { display: inline-flex; }
+.hero__icons i { width: 40px; height: 40px; background: var(--black); display: grid; place-items: center; }
+.hero__icons i.y { background: #ffc400; }
+.hero__icons img { width: 24px; height: auto; }
+.hero__icons i.y img { width: 26px; }
+.hero__stars { width: clamp(150px, 20vw, 245px); height: auto; }
+/* Label peran: batang tipis (kotak hitam + abu-abu), teks menimpa tepi bawah batang */
+.roles { display: flex; gap: 40px; flex-wrap: wrap; }
+.roles span {
+  display: block; width: clamp(170px, 20vw, 220px);
+  padding: 6px 0 4px 54px;
+  font-size: .68rem; font-weight: 800; line-height: 1.2; letter-spacing: .01em; text-transform: uppercase;
+  background:
+    linear-gradient(#222, #222) 0 0 / 42px 100% no-repeat,                                          /* kotak hitam: tinggi penuh */
+    linear-gradient(var(--gray-dark), var(--gray-dark)) 42px 0 / calc(100% - 42px) 50% no-repeat;   /* abu-abu: setengah tinggi */
+}
+.hero__photo { position: relative; align-self: stretch; min-height: 420px; display: flex; align-items: flex-end; justify-content: center; }
+/* Dua kotak kuning dipisah oleh garis tengah (garis ada di top: 52%) */
+.hero, .about {
+  --line-h: calc((100vw - var(--side, 0px) - 2 * var(--pad)) * 17 / 1024); /* tinggi gambar garis */
+  --gap: calc(var(--line-h) / 2 + 12px);                /* jarak kotak ke garis */
+  --yb-end: calc(var(--bar) + 15px + 9%);               /* jarak dasar kotak bawah dari bawah halaman */
+}
+.hero > .yellow-block {
+  position: absolute; z-index: 0; right: 11%; width: 32%;
+}
+.hero > .yb-top {
+  top: 12%; bottom: calc(48% + var(--gap));
+  background: var(--yellow);
+}
+.hero > .yb-bottom {
+  /* Bawah kotak mengikuti bawah karakter. Atur --yb-end untuk geser naik/turun */
+  top: calc(52% + var(--gap)); bottom: var(--yb-end);
+  background: linear-gradient(180deg, var(--yellow) 30%, transparent 95%);
+}
+.hero__photo img { position: relative; max-height: 560px; width: auto; }
+
+/* ===== About ===== */
+.about {
+  display: grid; grid-template-columns: minmax(240px, 1fr) 2fr;
+  grid-template-areas: "photo content" "contact content";
+  gap: 32px 48px; align-items: start;
+}
+.about__photo { grid-area: photo; position: relative; align-self: end; }
+/* Kotak kuning pucat terpisah oleh garis tengah (sama seperti halaman cover) */
+.about > .pale-split {
+  position: absolute; z-index: 0; left: var(--pad);
+  width: calc((100% - 2 * var(--pad) - 48px) / 3 * .92);   /* lebar sama seperti sebelumnya */
+  background: var(--pale-yellow);
+}
+.about > .pb-top { top: 16%; bottom: calc(48% + var(--gap)); }
+.about > .pb-bottom {
+  top: calc(52% + var(--gap)); bottom: calc(var(--bar) + 56px);
+  background: linear-gradient(180deg, var(--pale-yellow) 40%, transparent);   /* memudar ke bawah */
+}
+.about__photo img { position: relative; width: 100%; }
+.about__content { grid-area: content; }
+.about__lead { margin: 28px 0 32px; text-align: justify; font-size: .98rem; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 28px; }
+.about h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 2.4vw, 1.7rem); margin-bottom: 10px; }
+/* "ABOUT me": ABOUT hitam; "me" besar, isi putih + garis pinggir hitam,
+   menimpa huruf O-U-T lalu keluar ke kanan.
+   Atur 3 variabel ini untuk menggeser/mengubah ukuran "me". */
+.about .script-wrap {
+  --me-size: 2em;      /* ukuran "me" (relatif ke ukuran ABOUT) */
+  --me-left: 52%;      /* makin besar, "me" makin ke kanan */
+  --me-top: -.15em;    /* makin besar, "me" makin turun */
+  margin-right: 1.4em; /* ruang untuk "me" yang keluar ke kanan */
+  margin-bottom: .35em;
+}
+.about .script {
+  left: var(--me-left); top: var(--me-top); right: auto;
+  font-size: var(--me-size);
+  line-height: 1;
+  color: var(--white);
+  -webkit-text-stroke: 3px var(--black);
+  paint-order: stroke fill;      /* garis di belakang isi putih */
+  transform: rotate(-3deg);
+  z-index: 2;                    /* di atas huruf hitam ABOUT */
+  white-space: nowrap;
+}
+.sparkle { list-style: none; }
+.sparkle li { position: relative; padding-left: 28px; margin-bottom: 6px; }
+.sparkle li::before { content: "✦"; position: absolute; left: 0; font-size: 1.1rem; line-height: 1.3; }
+.sparkle small { display: block; font-size: .8rem; }
+.sparkle p { margin-top: 4px; }
+.skills b { font-weight: 700; }
+/* CONTACT naik menimpa bagian bawah foto (foto memudar di bawah tulisan) */
+.about__contact { grid-area: contact; padding: 20px; margin-top: calc(-32px - clamp(60px, 9vw, 140px)); }
+.contact-title { font-size: 1.6rem; }
+.about__contact dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: .85rem; }
+.about__contact dt { font-weight: 400; }
+.about__contact dd { font-weight: 700; word-break: break-all; }
+.about__contact a { text-decoration: none; }
+.about__contact a:hover { text-decoration: underline; }
+
+/* ===== Galeri ===== */
+.gallery { display: grid; gap: 16px; align-items: start; }
+.gallery--phones { grid-template-columns: repeat(5, 1fr); }
+/* Poster: satu baris yang bisa digeser ke kanan (scroll / swipe / tombol panah).
+   Semua poster dibuat sama tinggi, lebarnya mengikuti rasio asli gambar.
+   Ubah --poster-h untuk memperbesar/memperkecil poster. */
+.gallery--posters,
+.gallery--wide {
+  --poster-h: clamp(300px, 62vh, 540px);
+  display: flex; align-items: center; gap: 20px;
+  margin-top: 28px; padding: 12px 12px 22px;      /* ruang untuk bayangan hover */
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding-inline: 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;                         /* scrollbar bawaan disembunyikan */
+  cursor: grab; user-select: none;
+}
+.gallery--posters::-webkit-scrollbar,
+.gallery--wide::-webkit-scrollbar { display: none; }
+.gallery--posters.dragging,
+.gallery--wide.dragging { cursor: grabbing; scroll-snap-type: none; }
+.gallery--posters .ph img,
+.gallery--wide .ph img { -webkit-user-drag: none; pointer-events: none; }
+
+/* Garis progres geser (pengganti scrollbar) */
+.scroll-progress { position: relative; height: 4px; margin: 4px 12px 0; background: var(--gray); }
+.scroll-progress i {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 30%;
+  background: var(--black);
+  transition: left .1s linear;
+}
+.gallery--posters .ph { flex: 0 0 auto; height: var(--poster-h); scroll-snap-align: start; }
+
+/* Ikon panah tipis (↘) dipakai di semua tombol; warnanya mengikuti warna teks.
+   Arah lain didapat dengan memutar ikon yang sama. */
+.arrow {
+  display: inline-block; flex: none; width: 1.1em; height: 1.1em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'%3E%3Cpath d='M3 3L13 13M13 5V13H5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'%3E%3Cpath d='M3 3L13 13M13 5V13H5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .2s ease;
+}
+.arrow--right { transform: rotate(-45deg); }
+.arrow--left  { transform: rotate(135deg); }
+
+/* Tombol link Figma */
+.head-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.figma-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; background: var(--black); color: var(--white);
+  border: 2px solid var(--black); box-shadow: 4px 4px 0 var(--yellow);
+  font-weight: 700; font-size: .92rem; text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.figma-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--yellow); }
+
+/* Tombol panah geser */
+.scroll-btns { display: flex; gap: 10px; }
+.scroll-btns button {
+  width: 44px; height: 40px; background: var(--yellow); color: var(--black);
+  border: 2px solid var(--black); box-shadow: 3px 3px 0 var(--black);
+  display: grid; place-items: center; font: 700 1.2rem var(--font-body); cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.scroll-btns button:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+/* UI Design Website: baris yang bisa digeser. Semua desain dibuat sama tinggi,
+   lebarnya mengikuti rasio asli gambar (jadi tidak ada yang terpotong, berapa pun ukuran upload-nya).
+   Ubah --web-h untuk memperbesar/memperkecil. */
+.gallery--wide { --web-h: clamp(220px, 46vh, 440px); }
+.gallery--wide .ph { flex: 0 0 auto; height: var(--web-h); scroll-snap-align: start; display: block; background: transparent; }
+.gallery--wide .ph::before { display: none; }
+.gallery--wide .ph img { position: static; inset: auto; height: 100%; width: auto; max-width: none; object-fit: contain; }
+/* Kalau gambar belum ada, tampilkan kotak placeholder berlabel */
+.gallery--wide .ph:not(:has(img)) { display: grid; background: var(--gray); aspect-ratio: 16 / 10; }
+.gallery--wide .ph:not(:has(img))::before { display: block; }
+
+.ph {
+  position: relative; overflow: hidden; margin: 0;
+  background: var(--gray); border: 1px solid #00000022;
+  display: grid; place-items: center; text-align: center;
+  font-size: .75rem; font-weight: 700; color: #555;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gallery--phones .ph { aspect-ratio: 9 / 19; }
+/* Poster: ukuran kotak mengikuti rasio asli gambar, jadi tidak ada yang terpotong */
+.gallery--posters .ph { display: block; background: transparent; }
+.gallery--posters .ph::before { display: none; }
+.gallery--posters .ph img { position: static; inset: auto; height: 100%; width: auto; max-width: none; object-fit: contain; }
+/* Kalau gambar belum ada, tampilkan kotak placeholder berlabel */
+.gallery--posters .ph:not(:has(img)) { display: grid; background: var(--gray); aspect-ratio: 3 / 4; }
+.gallery--posters .ph:not(:has(img))::before { display: block; }
+.ph::before { content: attr(data-label); padding: 8px; } /* tampil jika gambar belum ada */
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--yellow); }
+
+/* ===== Siluet di kiri bawah (UI Design Mobile, Poster, UI Design Website) =====
+   Gambar siluet menempel di dasar halaman sebelah kiri; deretan gambar digeser ke kanan
+   supaya tidak menutupinya. Ubah --sil-w untuk memperbesar/memperkecil siluet. */
+@media (min-width: 801px) {
+  /* Tinggi siluet: dari dasar halaman naik sampai area judul (kepala siluet berada di belakang judul,
+     seperti contoh desain). --sil-top = jarak dari atas halaman ke puncak kepala siluet.
+     Makin kecil nilainya, makin tinggi/besar siluet. */
+  #mobile, #poster, #website {
+    --sil-top: calc(var(--bar) + 44px);
+    --sil-gap: 28px;
+    /* lebar siluet mengikuti tingginya (rasio 422:754), dibatasi 34% lebar layar */
+    --sil-w: min(calc((100vh - 2 * var(--bar) - var(--sil-top)) * .5597), 34vw);
+  }
+  #mobile::before, #poster::before, #website::before {
+    content: ""; position: absolute; left: 0; top: var(--sil-top); bottom: 0; z-index: 0;   /* left: 0 = menempel ke garis kuning/hitam bilah kiri */
+    width: var(--sil-w);
+    background: url("assets/siluet-kiri.png") left bottom / contain no-repeat;   /* contain: tidak pernah melar */
+    pointer-events: none;
+    /* siluet dijadikan layer sendiri: digambar sekali, lalu hanya digeser saat scroll (tidak digambar ulang) */
+    will-change: transform; transform: translateZ(0);
+    contain: strict;
+  }
+  /* siluet mulai dari tepi kiri (0), sedangkan konten mulai setelah --pad, jadi --pad dikurangi agar jarak tetap */
+  #mobile .gallery, #poster .gallery, #website .gallery { margin-left: calc(var(--sil-w) - var(--pad) + var(--sil-gap)); }
+  #poster .scroll-progress, #website .scroll-progress { margin-left: calc(var(--sil-w) - var(--pad) + var(--sil-gap) + 12px); }
+}
+
+/* ===== Footer ===== */
+.footer { text-align: center; padding: 24px; font-size: .85rem; background: var(--black); color: var(--white); }
+
+/* ===== Animasi ===== */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.ph.reveal.in:hover { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+/* ===== Responsif ===== */
+@media (max-width: 1000px) {
+  .gallery--phones { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero__photo { min-height: 320px; background: linear-gradient(180deg, var(--yellow) 55%, transparent); }
+  .hero > .yellow-block { display: none; }
+  .about > .pale-split { display: none; }
+  /* About (HP): dua kotak kuning pucat dipisah garis abu-abu, foto menimpa garis,
+     CONTACT menimpa bagian bawah foto -- sama seperti versi desktop */
+  .about::after { display: none; }                 /* garis tengah milik section, tidak dipakai di HP */
+  .about { row-gap: 0; --ov: clamp(90px, 32vw, 170px); --tail: 120px; }   /* --ov: bagian foto di kotak bawah; --tail: ruang CONTACT */
+  .about__content { margin-bottom: 36px; }
+  .about__photo {
+    position: relative; padding-bottom: var(--tail);
+    background:
+      linear-gradient(var(--pale-yellow), var(--pale-yellow)) top / 100% calc(100% - var(--ov) - var(--tail)) no-repeat,
+      linear-gradient(180deg, var(--pale-yellow) 35%, transparent) bottom / 100% calc(var(--ov) + var(--tail) - 14px) no-repeat;
+  }
+  .about__photo::after {                           /* garis abu-abu pemisah dua kotak */
+    content: ""; position: absolute; left: 0; right: 0; height: 18px;
+    bottom: calc(var(--ov) + var(--tail) - 16px);
+    background: url("assets/garis-tengah.png") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .about__photo img { position: relative; z-index: 1; }
+  .about__contact { margin-top: calc(-1 * (var(--tail) + 50px)); background: none; }
+  .hero__text { padding: 0; gap: 56px; }
+  .about { grid-template-columns: 1fr; grid-template-areas: "content" "photo" "contact"; }
+  .cols { grid-template-columns: 1fr; }
+  .slide { --bg-wash: rgba(255, 255, 255, calc(1 - var(--bg-mobile-opacity))); min-height: auto; background-image: linear-gradient(var(--bg-wash), var(--bg-wash)), url("assets/bg-mobile.jpg"); }   /* HP: background vertikal */
+  /* UI Design Website (HP): "prototype" di baris sendiri, di bawahnya tombol Figma + tombol panah sebaris */
+  #website .head-actions { gap: 14px 14px; }
+  #website .head-actions .tag { flex: 0 0 100%; }
+}
+@media (max-width: 520px) {
+  .gallery--phones { grid-template-columns: 1fr 1fr; }
+  .lead { text-align: left; }
+  .script { right: -.1em; }
+  .about .script-wrap { --me-size: 1.7em; --me-left: 48%; margin-right: 1em; }
+}
